@@ -1,0 +1,7 @@
+{
+  "name": "Copy of AI Digital DSLR",
+  "description": "An AI-powered photography application that uses your phone's camera to capture a scene and then seamlessly integrates a reference photo of a person into it, creating a new, composite image using Google's Gemini API.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}

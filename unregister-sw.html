@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Unregister Service Worker</title>
+</head>
+<body>
+    <h2>Unregistering service worker...</h2>
+    <script>
+        async function unregisterServiceWorkers() {
+            try {
+                const registrations = await navigator.serviceWorker.getRegistrations();
+                for(let registration of registrations) {
+                    await registration.unregister();
+                    console.log('Service worker unregistered');
+                }
+                document.body.innerHTML += '<p>All service workers have been unregistered. You can close this page and try accessing localhost:3000 again.</p>';
+            } catch(e) {
+                console.error('Error unregistering service worker:', e);
+                document.body.innerHTML += '<p>Error: ' + e.message + '</p>';
+            }
+        }
+        unregisterServiceWorkers();
+    </script>
+</body>
+</html>
